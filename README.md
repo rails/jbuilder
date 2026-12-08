@@ -345,6 +345,16 @@ This will include both records as part of the cache key and updating either of t
 Keys can be auto formatted using `key_format!`, this can be used to convert
 key names from the standard ruby_format to camelCase:
 
+You can pass a callable to keep selected keys unchanged:
+
+```ruby
+json.key_format! ->(key) { key.to_sym == :id ? key : key.camelize(:lower) }
+json.user_id 1
+json.id 2
+
+# => { "userId": 1, "id": 2 }
+```
+
 ```ruby
 json.key_format! camelize: :lower
 json.first_name 'David'
