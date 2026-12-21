@@ -41,6 +41,11 @@ class JbuilderTemplateTest < ActiveSupport::TestCase
     assert_equal "hello", result["content"]
   end
 
+  test "serializes a class by name" do
+    result = render('json.type @thing.class', thing: POSTS.first)
+    assert_equal "Post", result["type"]
+  end
+
   test "method_missing can be used as a key" do
     result = render('json.method_missing "hello"')
     assert_equal({ "method_missing" => "hello" }, result)
