@@ -257,6 +257,7 @@ class JbuilderHandler
 
   def self.call(template, source = nil)
     source ||= template.source
+    source = source.byteslice(3..) if source.byteslice(0, 3).b == "\xEF\xBB\xBF".b
     # this juggling is required to keep line numbers right in the error
     %{__already_defined = defined?(json); json||=JbuilderTemplate.new(self); #{source};
       json.target! unless (__already_defined && __already_defined != "method")}

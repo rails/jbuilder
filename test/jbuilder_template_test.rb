@@ -41,6 +41,11 @@ class JbuilderTemplateTest < ActiveSupport::TestCase
     assert_equal "hello", result["content"]
   end
 
+  test "template with UTF-8 BOM" do
+    result = render("\uFEFFjson.content \"hello\"")
+    assert_equal "hello", result["content"]
+  end
+
   test "method_missing can be used as a key" do
     result = render('json.method_missing "hello"')
     assert_equal({ "method_missing" => "hello" }, result)
