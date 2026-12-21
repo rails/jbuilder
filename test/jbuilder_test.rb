@@ -938,6 +938,11 @@ class JbuilderTest < ActiveSupport::TestCase
     end
   end
 
+  test "serializes classes by name" do
+    result = JSON.load(Jbuilder.encode { |json| json.type Post })
+    assert_equal "Post", result["type"]
+  end
+
   test "respects JSON encoding customizations" do
     # Active Support overrides Time#as_json for custom formatting.
     # Ensure we call #to_json on the final attributes instead of JSON.dump.
