@@ -343,9 +343,17 @@ This will include both records as part of the cache key and updating either of t
 ## Formatting Keys
 
 Keys can be auto formatted using `key_format!`, this can be used to convert
-key names from the standard ruby_format to camelCase:
+key names from the standard ruby_format to camelCase. You can pass a callable
+to control each key's formatting, for example to keep selected keys unchanged:
 
 ```ruby
+json.key_format! ->(key) { key.to_sym == :created_at ? key : key.camelize(:lower) }
+json.first_name 'David'
+json.created_at '2026-12-21'
+
+# => { "firstName": "David", "created_at": "2026-12-21" }
+
+# An abbreviated style is also supported
 json.key_format! camelize: :lower
 json.first_name 'David'
 
